@@ -1,0 +1,49 @@
+{
+  "name": "@personal-os/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "^0.7.23",
+    "@astryxdesign/theme-neutral": "^0.7.23",
+    "@fontsource-variable/wix-madefor-display": "^5.3.1",
+    "@fontsource-variable/wix-madefor-text": "^5.3.1",
+    "@personal-os/shared": "workspace:*",
+    "@personal-os/validation": "workspace:*",
+    "@radix-ui/react-slot": "^1.5.3",
+    "@stylexjs/stylex": "^0.19.2",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.91.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "^0.7.23",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^16.5.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
