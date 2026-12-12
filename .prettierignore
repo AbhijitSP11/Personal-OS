@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+apps/web/src/themes/**/dusk.*
+apps/web/src/astryx-themes.js
+apps/web/.claude
+supabase/config.jsonc
+.next

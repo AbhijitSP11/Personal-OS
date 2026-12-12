@@ -1,0 +1,3 @@
+-- Local development seed. Intentionally empty: users are created through
+-- Supabase Auth (sign up in the app, or the RLS test suite), and the
+-- on_auth_user_created trigger creates their profile and settings rows.

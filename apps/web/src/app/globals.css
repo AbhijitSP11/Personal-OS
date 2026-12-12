@@ -1,0 +1,15 @@
+/* Astryx + Tailwind bridge (astryx docs styling-overview, Tailwind path).
+   The layer order matters: without it component styles outrank utilities. */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/core/tailwind-theme.css";
+@import "tailwindcss/utilities.css" layer(utilities);
+/* The Dusk theme stylesheet is imported by src/astryx-themes.js. */
+
+:root {
+  color-scheme: dark;
+}
