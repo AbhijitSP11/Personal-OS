@@ -135,3 +135,39 @@ describe("writes", () => {
     expect(r2.error).not.toBeNull();
   });
 });
+
+describe("projects RLS", () => {
+  const project = { name: "Alpha", goal: "Ship it" };
+  let id: string;
+
+  it("a user can add a project and is its owner", async () => {
+    const r = await a.client.from("projects").insert(project).select().single();
+    expect(r.error).toBeNull();
+    expect(r.data?.user_id).toBe(a.id);
+    id = r.data!.id;
+  });
+
+  it("other users and anonymous visitors can't see, change or delete it", async () => {
+    expect((await b.client.from("projects").select("*").eq("id", id)).data).toEqual([]);
+    expect((await anon.from("projects").select("*")).data ?? []).toEqual([]);
+    expect((await b.client.from("projects").update({ name: "Hijacked" }).eq("id", id).select()).data ?? []).toEqual([]);
+    await b.client.from("projects").delete().eq("id", id);
+    const still = await admin.from("projects").select("name").eq("id", id).single();
+    expect(still.data?.name).toBe("Alpha");
+  });
+
+  it("a user cannot add a project for someone else or give one away", async () => {
+    expect((await a.client.from("projects").insert({ ...project, user_id: b.id })).error).not.toBeNull();
+    expect((await a.client.from("projects").update({ user_id: b.id }).eq("id", id)).error).not.toBeNull();
+  });
+
+  it("database checks reject bad progress and links", async () => {
+    expect((await a.client.from("projects").update({ progress: 101 }).eq("id", id)).error).not.toBeNull();
+    expect((await a.client.from("projects").update({ url: "javascript:alert(1)" }).eq("id", id)).error).not.toBeNull();
+  });
+
+  it("the owner can delete it", async () => {
+    expect((await a.client.from("projects").delete().eq("id", id)).error).toBeNull();
+    expect((await admin.from("projects").select("id").eq("id", id)).data).toEqual([]);
+  });
+});

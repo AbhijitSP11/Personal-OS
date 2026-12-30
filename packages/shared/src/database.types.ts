@@ -48,6 +48,49 @@ export type Database = {
         };
         Relationships: [];
       };
+      projects: {
+        Row: {
+          created_at: string;
+          goal: string;
+          id: string;
+          is_live: boolean;
+          last_activity_on: string;
+          name: string;
+          next_task: string | null;
+          progress: number | null;
+          updated_at: string;
+          url: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          goal: string;
+          id?: string;
+          is_live?: boolean;
+          last_activity_on?: string;
+          name: string;
+          next_task?: string | null;
+          progress?: number | null;
+          updated_at?: string;
+          url?: string | null;
+          user_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          goal?: string;
+          id?: string;
+          is_live?: boolean;
+          last_activity_on?: string;
+          name?: string;
+          next_task?: string | null;
+          progress?: number | null;
+          updated_at?: string;
+          url?: string | null;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       user_settings: {
         Row: {
           ai_enabled: boolean;

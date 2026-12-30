@@ -4,6 +4,7 @@ import type { Database } from "./database.types";
 type PublicTables = Database["public"]["Tables"];
 export type Profile = PublicTables["profiles"]["Row"];
 export type UserSettings = PublicTables["user_settings"]["Row"];
+export type Project = PublicTables["projects"]["Row"];
 
 /** Primary navigation, per BRD §12. Phase 1 ships Overview and Settings; the rest are placeholders. */
 export const NAV_SECTIONS = [
