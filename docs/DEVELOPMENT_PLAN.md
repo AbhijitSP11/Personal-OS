@@ -12,6 +12,8 @@ Phases follow the Codex prompts in section 15 of the plan document. Each phase s
 | 6     | Finance and integrations                                                 |                    |
 | 7     | Advanced intelligence and release hardening                              |                    |
 
+The Projects page came early, ahead of the rest of phase 2: a list with goal, next task, progress and status. Milestones, tasks and subtasks are still phase 2 and build on the same `projects` table.
+
 ## Phase 1 limitations
 
 - Dark mode only; the `theme` setting is stored but not offered.

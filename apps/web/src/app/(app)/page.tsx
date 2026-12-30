@@ -5,6 +5,7 @@ import { Button } from "@astryxdesign/core/Button";
 import { Layout, LayoutContent } from "@astryxdesign/core/Layout";
 import { PageHeader } from "@/components/page-header";
 import { EmptyWidget } from "@/components/dashboard/widget";
+import { ActiveProjects } from "@/components/dashboard/active-projects";
 import { getAccount } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Overview" };
@@ -40,12 +41,7 @@ export default async function OverviewPage() {
                 emptyDescription="Your daily plan, time blocks and top three tasks show here once the Life Planner ships."
                 action={<Button label="Open Life Planner" href="/planner" size="sm" />}
               />
-              <EmptyWidget
-                title="Active projects"
-                emptyTitle="No projects yet"
-                emptyDescription="Projects you're working on, with their next milestone and open tasks."
-                action={<Button label="Go to Projects" href="/projects" size="sm" />}
-              />
+              <ActiveProjects />
               <EmptyWidget
                 title="Recent ideas"
                 emptyTitle="Nothing captured yet"

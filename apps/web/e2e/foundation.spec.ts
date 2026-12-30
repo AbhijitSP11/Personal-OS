@@ -61,3 +61,66 @@ test("sign up, see the dashboard, edit settings, sign out", async ({ page }, inf
   await page.goto("/");
   await expect(page).toHaveURL(/\/login/);
 });
+
+test("import projects, filter by status, edit and delete one", async ({ page }, info) => {
+  const day = (ago: number) => new Date(Date.now() - ago * 86_400_000).toISOString().slice(0, 10);
+  const list = [
+    { name: "Active one", goal: "Being built", progress: 40, last_activity_on: day(2) },
+    { name: "Shipped one", goal: "Out there", is_live: true, url: "https://example.com", last_activity_on: day(90) },
+    { name: "Resting one", goal: "On pause", last_activity_on: day(15) },
+    { name: "Old one", goal: "Forgotten", last_activity_on: day(60) },
+  ];
+
+  await page.goto("/login");
+  await page.getByRole("radio", { name: "Create account" }).click();
+  await page.getByLabel("Email").fill(`e2e-projects-${info.project.name}-${Date.now()}@example.test`);
+  await page.getByLabel("Password").fill(password);
+  await page.getByRole("button", { name: "Create account" }).click();
+  await expect(page).toHaveURL("/");
+
+  await page.goto("/projects");
+  await expect(page.getByRole("heading", { name: "No projects yet" })).toBeVisible();
+
+  // A bad list says what is wrong and adds nothing
+  await page.getByRole("button", { name: "Import list" }).click();
+  await page.getByLabel("Project list").fill(JSON.stringify([list[0], { name: "No goal" }]));
+  await page.getByRole("button", { name: "Import projects" }).click();
+  await expect(page.getByText("Project 2: Goal is required")).toBeVisible();
+  await page.getByLabel("Project list").fill(JSON.stringify(list));
+  await page.getByRole("button", { name: "Import projects" }).click();
+  await expect(page.getByText("4 projects added").first()).toBeVisible();
+
+  // Each status tab shows only its own project
+  for (const [tab, name] of [
+    ["In progress", "Active one"],
+    ["Live", "Shipped one"],
+    ["At rest", "Resting one"],
+    ["Stale", "Old one"],
+  ] as const) {
+    await page
+      .getByRole("button", { name: new RegExp(`^${tab}`) })
+      .or(page.getByRole("tab", { name: new RegExp(`^${tab}`) }))
+      .click();
+    await expect(page.getByRole("heading", { level: 2 })).toHaveText([name]);
+  }
+
+  // Edit: marking the old one live moves it out of Stale
+  await page.getByRole("button", { name: "Edit Old one" }).click();
+  await page.getByLabel("Next task").fill("Announce it");
+  await page.getByRole("switch", { name: "Live" }).click();
+  await page.getByRole("button", { name: "Save project" }).click();
+  await expect(page.getByRole("heading", { name: "Nothing here: Stale" })).toBeVisible();
+
+  // Delete asks first
+  await page.reload();
+  await expect(page.getByText("Announce it")).toBeVisible();
+  await page.getByRole("button", { name: "Edit Old one" }).click();
+  await page.getByRole("button", { name: "Delete", exact: true }).click();
+  await page.getByRole("button", { name: "Delete project" }).click();
+  await expect(page.getByRole("heading", { name: "Old one", exact: true })).toBeHidden();
+
+  // The Overview lists what is in progress
+  await page.goto("/");
+  await expect(page.getByText("Active one")).toBeVisible();
+  await expect(page.getByText("Resting one")).toBeHidden();
+});
